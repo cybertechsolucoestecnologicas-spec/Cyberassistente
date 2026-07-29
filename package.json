@@ -1,0 +1,24 @@
+{
+  "name": "cyberassistente",
+  "version": "1.0.0",
+  "description": "Sistema de Gestão de Atendimentos",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [],
+  "author": "Cybertech Soluções Tecnológicas",
+  "license": "ISC",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "bcrypt": "^5.1.1",
+    "bootstrap": "^5.3.7",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.2",
+    "mysql2": "^3.14.3"
+  }
+}

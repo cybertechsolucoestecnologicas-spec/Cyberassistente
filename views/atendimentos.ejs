@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Atendimentos</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between align-items-center">
+
+<h2>Cadastro de Atendimentos</h2>
+
+<div>
+<a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+<a href="/empresas" class="btn btn-primary">Empresas</a>
+<a href="/contatos" class="btn btn-success">Contatos</a>
+</div>
+
+</div>
+
+<hr>
+
+<form action="/atendimentos/salvar" method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Empresa</label>
+
+<select name="empresa_id" class="form-control" required>
+
+<% empresas.forEach(function(e){ %>
+
+<option value="<%= e.id %>">
+<%= e.nome %>
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Contato</label>
+
+<select name="contato_id" class="form-control">
+
+<% contatos.forEach(function(c){ %>
+
+<option value="<%= c.id %>">
+<%= c.nome %>
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Título</label>
+
+<input
+type="text"
+name="titulo"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Status</label>
+
+<select
+name="status"
+class="form-control">
+
+<option>Aberto</option>
+<option>Em andamento</option>
+<option>Concluído</option>
+
+</select>
+
+</div>
+
+<div class="col-md-12 mb-3">
+
+<label class="form-label">Descrição</label>
+
+<textarea
+name="descricao"
+class="form-control"
+rows="5"></textarea>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">Data</label>
+
+<input
+type="date"
+name="data_atendimento"
+class="form-control">
+
+</div>
+
+</div>
+
+<button class="btn btn-success">
+Salvar Atendimento
+</button>
+
+</form>
+
+<hr>
+
+<h4>Atendimentos Cadastrados</h4>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+<th>Empresa</th>
+<th>Contato</th>
+<th>Título</th>
+<th>Status</th>
+<th>Data</th>
+<th width="220">Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% atendimentos.forEach(function(a){ %>
+
+<tr>
+
+<td><%= a.id %></td>
+<td><%= a.empresa %></td>
+<td><%= a.contato %></td>
+<td><%= a.titulo %></td>
+<td><%= a.status %></td>
+<td><%= a.data_atendimento %></td>
+
+<td>
+
+<a href="/relatorio/<%= a.id %>"
+class="btn btn-success btn-sm"
+target="_blank">
+📄 Relatório
+</a>
+
+<a href="#"
+class="btn btn-warning btn-sm">
+✏️ Editar
+</a>
+
+<a href="#"
+class="btn btn-danger btn-sm">
+🗑️ Excluir
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

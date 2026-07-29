@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Contatos - CyberAssistente</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between">
+
+<h2>Cadastro de Contatos</h2>
+
+<div>
+<a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+<a href="/empresas" class="btn btn-primary">Empresas</a>
+</div>
+
+</div>
+
+<hr>
+
+<form action="/contatos/salvar" method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<label>Empresa</label>
+
+<select class="form-control" name="empresa_id" required>
+
+<% empresas.forEach(function(e){ %>
+
+<option value="<%= e.id %>">
+<%= e.nome %>
+</option>
+
+<% }) %>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-3">
+<label>Nome</label>
+<input type="text" name="nome" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Cargo</label>
+<input type="text" name="cargo" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Telefone</label>
+<input type="text" name="telefone" class="form-control">
+</div>
+
+<div class="col-md-4 mb-3">
+<label>E-mail</label>
+<input type="email" name="email" class="form-control">
+</div>
+
+</div>
+
+<button class="btn btn-success">
+Salvar Contato
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Empresa</th>
+<th>Nome</th>
+<th>Cargo</th>
+<th>Telefone</th>
+<th>E-mail</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% contatos.forEach(function(c){ %>
+
+<tr>
+
+<td><%= c.id %></td>
+
+<td><%= c.empresa %></td>
+
+<td><%= c.nome %></td>
+
+<td><%= c.cargo %></td>
+
+<td><%= c.telefone %></td>
+
+<td><%= c.email %></td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>
