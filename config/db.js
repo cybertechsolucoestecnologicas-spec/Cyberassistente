@@ -7,22 +7,23 @@ const pool = mysql.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT,
+    port: Number(process.env.DB_PORT),
     waitForConnections: true,
     connectionLimit: 10,
-    queueLimit: 0
+    queueLimit: 0,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 0
 });
 
-pool.getConnection((erro, conexao) => {
-    if (erro) {
-        console.log("❌ Erro ao conectar ao banco");
-        console.log(erro);
+pool.getConnection((err, connection) => {
+    if (err) {
+        console.error("Erro ao conectar ao MySQL:", err);
         return;
     }
 
     console.log("✅ Banco conectado!");
 
-    conexao.release();
+    connection.release();
 });
 
 module.exports = pool;
